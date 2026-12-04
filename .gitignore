@@ -26,3 +26,5 @@ results/human_eval/filled/
 *.synctex.gz
 papers/**/access.pdf
 results/batch/
+papers/ieee-access/photos/
+papers/ieee-access/*EXEMPLO*.zip
