@@ -40,6 +40,10 @@ Main findings:
   unguarded gpt-4o-mini critic loop fabricated courses.
 - Kev-4B with top 5 matches embedding retrieval at zero API cost; Laya is no better
   than the naive baseline.
+- Two platform curators rated 75 paths blind. One agrees with the primary judge
+  (alpha 0.58, system rho 0.82); the other judged fit to the PlaforEdu training
+  itineraries, which neither systems nor judges see, and ranked the reasoning system
+  last. The curators' mean shows no significant difference between systems.
 
 ![Quality vs. latency](papers/ieee-access/paper/figures/fig2_pareto.png)
 
@@ -50,6 +54,8 @@ Main findings:
 - `src/rejudge.py`: LLM judges, written to `results/judgments_v2.jsonl`.
 - `src/analyze_v2.py`: tables, figures and LaTeX macros for the paper.
 - `src/make_human_eval.py`: blind workbook for human curators.
+- `src/analyze_human.py`: curator ratings and itinerary analysis (needs the filled
+  workbooks and the blind key, which are not public).
 - `src/judge.py`, `src/analyze.py`: preliminary (v1) study.
 - `papers/ieee-access/`: manuscript.
 
@@ -70,5 +76,5 @@ python src/run.py --systems single_agent multi_agent single_agent_max5 multi_age
 python src/run.py --systems single_agent multi_agent --models gpt-5.4-mini:none gpt-5.4-mini:high --runs 3
 python src/run.py --systems s1_laya s1_kev4b && python src/run.py --derive-s1-top5
 python src/rejudge.py --judges gpt-4o claude-opus-5-5
-python src/analyze.py && python src/analyze_v2.py
+python src/analyze.py && python src/analyze_v2.py && python src/analyze_human.py
 ```
