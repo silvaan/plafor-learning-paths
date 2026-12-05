@@ -208,6 +208,8 @@ def make_figures(df, pivot):
     ax.hist(ncand, bins=25, color="#4C72B0", edgecolor="white")
     ax.set_xlabel("Number of candidate courses per competency")
     ax.set_ylabel("Competencies")
+    from matplotlib.ticker import MaxNLocator
+    ax.yaxis.set_major_locator(MaxNLocator(integer=True))
     ax.axvline(np.median(ncand), color="#C44E52", ls="--",
                label=f"median {np.median(ncand):.0f}, max {ncand.max()}")
     ax.legend()

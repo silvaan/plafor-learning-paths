@@ -594,7 +594,8 @@ def make_figures(judged, main_tab, cm):
     # Length vs score per judge
     fig, axes = plt.subplots(1, 2, figsize=(3.45, 2.0), sharey=True)
     sel = judged[judged.system != "naive_all"]
-    for ax, (judge, tag) in zip(axes, JUDGES.items()):
+    for ax, (judge, tag) in zip(axes, sorted(ALL_JUDGES.items(), key=lambda x: x[1] != "C")):
+        sel = judged[(judged.system != "naive_all") & judged[f"overall_{tag}"].notna()]
         b = pd.cut(sel.selection_ratio, [0, .2, .4, .6, .8, 1.0001])
         mcov = sel.groupby(b, observed=True)[f"coverage_{tag}"].mean()
         mcon = sel.groupby(b, observed=True)[f"concision_{tag}"].mean()

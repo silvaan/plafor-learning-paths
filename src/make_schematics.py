@@ -62,7 +62,7 @@ def er_diagram():
 def workflow_graph():
     fig, ax = plt.subplots(figsize=(4.2, 6.2))
     ax.set_xlim(0, 6)
-    ax.set_ylim(0, 12)
+    ax.set_ylim(2.9, 12)
     ax.axis("off")
     W, H, cx = 3.4, 1.15, 1.3
 
@@ -76,7 +76,7 @@ def workflow_graph():
 
     n1 = node(9.7, "Context node", "SQL retrieval:\ncompetency + candidate courses", "#DCE6F1")
     n2 = node(7.3, "Generator node (agent)", "select & order courses,\njustify each choice", "#E2EFDA")
-    n3 = node(4.9, "Evaluator node (critic)", "check objective + ≥3 courses\n→ Bom / Ruim + feedback", "#FCE4D6")
+    n3 = node(4.9, "Evaluator node (critic)", "check objective + ≥3 courses\n→ good / bad + feedback", "#FCE4D6")
     end_y = 3.2
     ax.add_patch(FancyBboxPatch((cx + 1.0, end_y), 1.4, 0.7,
                  boxstyle="round,pad=0.02,rounding_size=0.06", fc="#555", ec="#333"))
@@ -88,10 +88,10 @@ def workflow_graph():
     arrow(ax, (n2[0], n2[1]), (n3[0], n3[3]))
     # end edge
     arrow(ax, (n3[0], n3[1]), (cx + 1.7, end_y + 0.7))
-    ax.text(n3[0] + 0.15, (n3[1] + end_y + 0.7) / 2, '"Bom"', fontsize=8)
-    # feedback loop: evaluator -> generator (Ruim)
+    ax.text(n3[0] + 0.15, (n3[1] + end_y + 0.7) / 2, '"good"', fontsize=8)
+    # feedback loop: evaluator -> generator (bad)
     arrow(ax, (cx, 5.3), (cx, 7.6), color="#C00000", rad=-0.55, lw=1.6)
-    ax.text(0.15, 6.4, '"Ruim"\n+ feedback', fontsize=8, color="#C00000", ha="left")
+    ax.text(0.15, 6.4, '"bad"\n+ feedback', fontsize=8, color="#C00000", ha="left")
 
     fig.tight_layout()
     fig.savefig(FIGDIR / "fig_langgraph_flow.png", dpi=200, bbox_inches="tight")
@@ -108,7 +108,7 @@ def system_one_pipeline():
         "#DCE6F1", boldtitle="State", fs=8)
     box(ax, (3.3, 1.0), 3.0, 2.0, "single forward pass,\nno generated tokens\n(Jev / Kev / Laya)",
         "#FCE4D6", boldtitle="System One model", fs=8)
-    box(ax, (7.0, 2.15), 2.6, 1.05, "noul: P(relevant)", "#E2EFDA", fs=8.5)
+    box(ax, (7.0, 2.15), 2.6, 1.05, "yes/no: P(relevant)", "#E2EFDA", fs=8.5)
     box(ax, (7.0, 0.8), 2.6, 1.05, "score: level\nstart / middle / end", "#E2EFDA", fs=8.5)
     box(ax, (10.3, 0.6), 2.6, 2.8, "keep $P\\geq 0.5$\n(or top-5);\npad to $\\min(3,|A_k|)$;\nsort by level", "#EDEDED",
         boldtitle="Assemble path", fs=8)
