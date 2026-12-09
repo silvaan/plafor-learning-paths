@@ -24,7 +24,7 @@ results/human_eval/filled/
 *.log
 *.out
 *.synctex.gz
-papers/**/access.pdf
 results/batch/
-papers/ieee-access/photos/
-papers/ieee-access/*EXEMPLO*.zip
+
+# manuscript (kept out of the public repository)
+papers/

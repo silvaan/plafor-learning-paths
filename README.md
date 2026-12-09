@@ -2,7 +2,8 @@
 
 Code and data for the paper *Fast, Slow, or Agentic? System One Decision Models,
 Reasoning LLMs, and Self-Reflective Multi-Agent Curation of Learning Paths for
-Public-Sector Training* (`papers/ieee-access/access.tex`).
+Public-Sector Training*. The manuscript is under review and is not part of this
+repository.
 
 It compares LLM agents (single agent, multi-agent critic loop, hybrid), embedding
 retrieval and System One decision models (Kev, Laya, Jev) for curating ordered
@@ -45,8 +46,6 @@ Main findings:
   itineraries, which neither systems nor judges see, and ranked the reasoning system
   last. The curators' mean shows no significant difference between systems.
 
-![Quality vs. latency](papers/ieee-access/paper/figures/fig2_pareto.png)
-
 ## Layout
 - `src/db.py`: SQLite access to the course and competency catalog.
 - `src/systems.py`: all curation systems.
@@ -57,7 +56,8 @@ Main findings:
 - `src/analyze_human.py`: curator ratings and itinerary analysis (needs the filled
   workbooks and the blind key, which are not public).
 - `src/judge.py`, `src/analyze.py`: preliminary (v1) study.
-- `papers/ieee-access/`: manuscript.
+- The analysis scripts write figures, tables and macros to `papers/ieee-access/paper/`,
+  which is not versioned.
 
 ## Reproduce
 ```bash
